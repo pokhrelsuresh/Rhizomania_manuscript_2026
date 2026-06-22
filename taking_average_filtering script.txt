@@ -1,0 +1,57 @@
+awk '
+BEGIN {
+    FS=OFS="\t"
+
+    print "Transcript","Description",
+          "L_Rt_09","L_Rt_12",
+          "E_Rt_09","E_Rt_12",
+          "E_Lf_09","E_Lf_12",
+          "L_Lf_09","L_Lf_12"
+}
+
+NR>1 {
+    transcript = $7
+    desc = $15
+
+    # Helper function via inline logic
+    avg = 0
+
+    # L_Rt_09 (17–20)
+    avg = ($17+$18+$19+$20)/4
+    L_Rt_09 = avg
+
+    # L_Rt_12 (21–24)
+    avg = ($21+$22+$23+$24)/4
+    L_Rt_12 = avg
+
+    # E_Rt_09 (25–28)
+    avg = ($25+$26+$27+$28)/4
+    E_Rt_09 = avg
+
+    # E_Rt_12 (29–32)
+    avg = ($29+$30+$31+$32)/4
+    E_Rt_12 = avg
+
+    # E_Lf_09 (33–36)
+    avg = ($33+$34+$35+$36)/4
+    E_Lf_09 = avg
+
+    # E_Lf_12 (37–40)
+    avg = ($37+$38+$39+$40)/4
+    E_Lf_12 = avg
+
+    # L_Lf_09 (41–44)
+    avg = ($41+$42+$43+$44)/4
+    L_Lf_09 = avg
+
+    # L_Lf_12 (45–48)
+    avg = ($45+$46+$47+$48)/4
+    L_Lf_12 = avg
+
+    print transcript, desc,
+          L_Rt_09, L_Rt_12,
+          E_Rt_09, E_Rt_12,
+          E_Lf_09, E_Lf_12,
+          L_Lf_09, L_Lf_12
+}
+' input.tsv > transcript_expression_averaged.tsv
